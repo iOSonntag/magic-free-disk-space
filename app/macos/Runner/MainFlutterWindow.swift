@@ -34,6 +34,13 @@ class MainFlutterWindow: NSWindow {
     self.styleMask.insert(.fullSizeContentView)
     self.titlebarAppearsTransparent = true
     self.titleVisibility = .hidden
+    // An empty unified toolbar makes the title bar 52 points tall, which sets
+    // the window buttons inside the sidebar's glass card rather than astride
+    // its top edge, and gives the window its larger corner radius.
+    let toolbar = NSToolbar(identifier: "MainToolbar")
+    toolbar.showsBaselineSeparator = false
+    self.toolbar = toolbar
+    self.toolbarStyle = .unified
     self.appearance = NSAppearance(named: .darkAqua)
     self.contentMinSize = NSSize(width: 960, height: 640)
   }

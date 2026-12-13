@@ -14,6 +14,9 @@ const double sidebarWidth = 252;
 
 const double _glyphSize = 28;
 
+/// How far the sidebar's card sits in from the window's edges.
+const double _cardInset = 10;
+
 /// The key of the sidebar's entry for the destination [value].
 final class SidebarEntryKey extends ValueKey<AppDestination> {
   const SidebarEntryKey(super.value);
@@ -43,16 +46,17 @@ class Sidebar extends StatelessWidget {
     return SizedBox(
       width: sidebarWidth,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 10, 0, 10),
+        padding: const EdgeInsets.fromLTRB(_cardInset, _cardInset, 0, _cardInset),
         child: GlassCard(
           padding: EdgeInsets.zero,
-          borderRadius: 20,
+          // Concentric with the window's corner.
+          borderRadius: windowCornerRadius - _cardInset,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: titleBarHeight),
+              const SizedBox(height: titleBarHeight - _cardInset),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
                 child: Text('MAGIC FREE DISK SPACE', style: TypeRamp.overline),
               ),
               _buildEntry(
