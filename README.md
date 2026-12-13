@@ -429,7 +429,8 @@ of one published tag, grant Full Disk Access, and see that the app opens with no
 Gatekeeper. Then publish the next tag, see the update notice in the app, install the new disk
 image over the old app, and see that Full Disk Access is still granted.
 
-`scripts/buildAppIcons.sh <logo.png>` makes the app's icon set from a 1024 x 1024 PNG.
+`scripts/buildAppIcons.sh` makes the app's icon set from `app/icon/app_icon.svg` (it needs
+`rsvg-convert`, from `brew install librsvg`); given a 1024 x 1024 PNG or another SVG, it uses that.
 
 ## License
 
